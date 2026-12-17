@@ -8,7 +8,7 @@
 Summary:	A library for registering global keyboard shortcuts
 Name:		keybinder
 Version:	0.3.0
-Release:	6
+Release:	7
 Url:		https://kaizer.se/wiki/keybinder/
 Source0:	http://kaizer.se/publicfiles/keybinder/%{name}-%{version}.tar.gz
 License:	GPLv2
@@ -21,8 +21,6 @@ BuildRequires:	slibtool
 BuildRequires:	make
 BuildRequires:	pkgconfig(gdk-2.0)
 BuildRequires:	python-devel
-BuildRequires:	pkgconfig(python2)
-BuildRequires:	pkgconfig(pygobject-2.0)
 BuildRequires:	pkgconfig(lua) < 5.2
 BuildRequires:	pkgconfig(gobject-introspection-1.0)
 
@@ -67,18 +65,10 @@ GObject Introspection interface description for %{name}.
 #Group:		Development/Python
 #Summary:	Python bindings
 #Requires:	%{libname} = %{EVRD}
-#Requires:	pygtk2.0
-#Requires:	python-gobject
-#
-#description -n python-%{name}
-#This package contains python bindings for keybinder.
-
 %prep
 %setup -q
 
 %build
-export PYTHON=%{__python2}
-
 %configure \
 	--disable-static \
 	--disable-python \
@@ -109,6 +99,3 @@ find %{buildroot} -name '*.la' | xargs rm -f
 
 %files -n %{girname}
 %{_libdir}/girepository-1.0/Keybinder-%{gmajor}.typelib
-
-#files -n python-%{name}
-#{python2_sitearch}/%{name}
