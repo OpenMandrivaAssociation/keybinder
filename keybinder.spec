@@ -8,8 +8,8 @@
 Summary:	A library for registering global keyboard shortcuts
 Name:		keybinder
 Version:	0.3.0
-Release:	7
-Url:		https://kaizer.se/wiki/keybinder/
+Release:	8
+Url:		https://github.com/kupferlauncher/keybinder
 Source0:	http://kaizer.se/publicfiles/keybinder/%{name}-%{version}.tar.gz
 License:	GPLv2
 Group:		Development/Python
